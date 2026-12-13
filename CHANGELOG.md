@@ -7,6 +7,7 @@ imply that a GitHub release or binary distribution was published.
 
 ### Added
 
+- A Windows x64 portable binary package with a named-terminal launcher, optional per-user installer and SHA-256 checksum.
 - MIT license, author/package metadata and a public documentation set covering installation, daily workflows,
   configuration, architecture, integrations, compatibility, dependency policy and development.
 - Contributor/security guidance, issue and pull-request templates, and Windows CI with pinned action revisions.

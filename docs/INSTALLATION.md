@@ -3,12 +3,42 @@
 ## Supported environment
 
 - Windows 11 with Windows Terminal available as `wt.exe`.
-- A current stable Rust toolchain targeting `x86_64-pc-windows-msvc` for source builds.
-- Visual Studio C++ build tools and a Windows SDK for the MSVC linker.
+- Windows x64 for the prebuilt package. ARM64 and x86 binaries are not provided.
+- For source builds only: a stable Rust MSVC toolchain, Visual Studio C++ build tools and Windows SDK.
 - Separately installed command-line integrations for the sessions you want to launch.
 
 Linux and macOS are not verified release targets. AgentTerm does not install external integrations or configure their
-accounts. The current package is `0.9.0-rc.3`, a release candidate; do not assume an unlisted binary release exists.
+accounts. The current package is `0.9.0-rc.3`, a release candidate.
+
+## Download and run (no compilation)
+
+Open [v0.9.0-rc.3](https://github.com/HarryLexvb/AgentTerm/releases/tag/v0.9.0-rc.3) and download
+`AgentTerm-0.9.0-rc.3-windows-x86_64.zip` and `SHA256SUMS.txt` from **Assets**. The automatically generated
+**Source code** archives are for developers, not the prebuilt application.
+
+Compare this command's result with the checksum file:
+
+```powershell
+Get-FileHash .\AgentTerm-0.9.0-rc.3-windows-x86_64.zip -Algorithm SHA256
+```
+
+Extract the entire ZIP into a folder you own, then open `Start-AgentTerm.cmd`. Windows Terminal is required;
+Rust, Git and C++ build tools are not needed. This launcher opens a named terminal host without changing PATH,
+terminal settings or creating shortcuts. The package is portable, but configuration and indexes still use the
+normal per-user data directories.
+
+The release executable and scripts are unsigned. Windows may display a publisher or reputation warning.
+Checksums verify integrity, not publisher identity. Follow your organization's policy for downloaded applications.
+
+Alternatively, download using PowerShell (then verify, extract and launch):
+
+```powershell
+$release = 'https://github.com/HarryLexvb/AgentTerm/releases/download/v0.9.0-rc.3'
+Invoke-WebRequest "$release/AgentTerm-0.9.0-rc.3-windows-x86_64.zip" -OutFile '.\AgentTerm-0.9.0-rc.3-windows-x86_64.zip'
+Invoke-WebRequest "$release/SHA256SUMS.txt" -OutFile '.\SHA256SUMS.txt'
+```
+
+WinGet, Scoop and Chocolatey packages are not currently published.
 
 ## Build and run
 
@@ -46,7 +76,7 @@ for custom installation/source/shortcut directories.
 
 ## Update
 
-Close the installed AgentTerm executable, build the desired version and run the installer again. The installer
+Close the installed AgentTerm executable, download and extract the desired package (or build it), and run its installer again. The installer
 preserves a backup unless you explicitly choose its replacement option. Configuration and local data are separate
 from the executable; updating the binary is not a history cleanup operation.
 

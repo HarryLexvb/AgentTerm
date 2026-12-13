@@ -115,3 +115,18 @@ Documentation screenshots are referenced by permanent GitHub attachment URLs. On
 `scripts/set-screenshot-urls.ps1 -Manifest FILE.json` inserts their actual URLs into the marked README/visual-tour
 locations. It does not upload files. Review the final archive and any existing Git index before publishing; ignore
 rules do not untrack files that were committed previously.
+
+## Package a Windows binary
+
+```powershell
+.\scripts\package-windows.ps1 -OutputDir .\artifacts\releases\review
+```
+
+This builds the explicit `x86_64-pc-windows-msvc` target with a statically linked MSVC runtime, verifies the executable version against Cargo.toml and
+creates a portable ZIP plus `SHA256SUMS.txt`. The package contains only the executable, launcher, quick-start
+instructions, licenses and optional install/uninstall scripts. It refuses to overwrite an existing package.
+It does not install, sign, commit, tag or publish anything. Review the ZIP, verify its checksum, test the extracted
+copy and optional installer in a disposable directory, and complete the release gates before uploading assets.
+
+Publish candidate versions as GitHub pre-releases. Keep version-specific download links; stable `latest` links do
+not represent pre-releases. WinGet/Scoop distribution and code signing are not currently configured.
