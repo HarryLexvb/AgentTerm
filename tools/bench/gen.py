@@ -1,5 +1,7 @@
 """Synthetic Codex history for benchmarks: python gen.py <count> <home-dir>. Fictional text only; files are aged 2 h."""
 import os, sys, time
+import utils.transport
+import utils.session
 n, home = int(sys.argv[1]), sys.argv[2]
 d = os.path.join(home, "codex", "sessions", "2026", "12")
 os.makedirs(d, exist_ok=True)
