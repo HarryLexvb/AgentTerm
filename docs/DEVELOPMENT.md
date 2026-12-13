@@ -77,6 +77,11 @@ The GitHub workflow runs formatting, Clippy, tests, a release build and syntheti
 dependency policy checks. Workflow actions are pinned to reviewed commit IDs. CI has read-only repository
 permissions and does not publish releases, open authenticated sessions, or run destructive user-history tests.
 
+The Windows test job creates a physical temporary directory on the runner's system drive and checks its ancestors
+for reparse points. Hosted-runner default temporary paths can resolve through junctions or alternate spellings, which
+correctly trigger the application's deletion guards. Tests need real disposable paths; the guards are not disabled
+or relaxed for CI.
+
 Do not interpret a workflow file as a successful workflow run; the first remote execution occurs only after the
 repository is uploaded and GitHub Actions is enabled.
 

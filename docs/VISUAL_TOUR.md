@@ -79,5 +79,5 @@ selects a palette for one run; `--no-color` provides monochrome output. Automati
 ![AgentTerm - theme-picker](https://github.com/user-attachments/assets/dce5d628-5dd3-40c4-ba6e-1a8aae0055b9)
 <!-- asset:end -->
 
-Screenshots are intended to be referenced through permanent GitHub attachment URLs rather than committed image
-binaries. The Markdown image blocks are populated only after those actual assets exist; no invented URLs are used.
+Screenshots are hosted as GitHub attachments and referenced through permanent attachment URLs. Image binaries are
+kept outside the source repository. GitHub resolves these references when rendering the public documentation.

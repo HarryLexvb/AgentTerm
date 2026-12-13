@@ -9,6 +9,7 @@ A lightweight, local-first workspace and session manager for Windows Terminal.
 [![Windows 11](https://img.shields.io/badge/platform-Windows%2011-0078D4?style=flat-square)](docs/INSTALLATION.md)
 [![Rust 2024](https://img.shields.io/badge/built%20with-Rust%202024-DEA584?style=flat-square)](Cargo.toml)
 [![MIT License](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](LICENSE)
+[![CI](https://github.com/HarryLexvb/AgentTerm/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HarryLexvb/AgentTerm/actions/workflows/ci.yml)
 
 [Get started](#get-started) · [Documentation](docs/README.md) · [Themes](docs/VISUAL_TOUR.md) · [Contributing](CONTRIBUTING.md)
 

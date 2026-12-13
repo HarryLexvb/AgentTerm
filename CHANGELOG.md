@@ -11,7 +11,8 @@ imply that a GitHub release or binary distribution was published.
   configuration, architecture, integrations, compatibility, dependency policy and development.
 - Contributor/security guidance, issue and pull-request templates, and Windows CI with pinned action revisions.
 - A publication boundary for private settings, local instructions, build products and acceptance artifacts.
-- A visual-tour structure for native application screenshots and all five built-in themes.
+- A native application visual tour for all five built-in themes, hosted as GitHub attachments outside Git history.
+- A physical Windows CI temporary directory so hosted-runner path aliases do not invalidate deletion-safety fixtures.
 
 ## [0.9.0-rc.3]
 

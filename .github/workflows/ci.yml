@@ -31,6 +31,20 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Run Clippy
         run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Prepare a physical test directory
+        shell: pwsh
+        run: |
+          $testRoot = Join-Path $env:SystemDrive "AgentTermCi-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Path $testRoot -ErrorAction Stop | Out-Null
+          $directory = Get-Item -LiteralPath $testRoot
+          while ($null -ne $directory) {
+            if ($directory.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+              throw "Test directory traverses a reparse point: $($directory.FullName)"
+            }
+            $directory = $directory.Parent
+          }
+          "TEMP=$testRoot" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "TMP=$testRoot" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
       - name: Run tests
         run: cargo test --locked --all-features
       - name: Build release
