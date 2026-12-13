@@ -49,6 +49,14 @@ pub fn setup_rx(tweak: impl FnOnce(&mut Config)) -> (tempfile::TempDir, App, std
     )
     .unwrap();
     let mut cfg = Config::default();
+    // These fixtures never require or invoke an installed agent. Launch tests use
+    // fake Spawners; any executable probe is confined to these harmless stubs.
+    let codex_exe = r.join("fixture-codex.cmd");
+    let claude_exe = r.join("fixture-claude.cmd");
+    fs::write(&codex_exe, "@echo off\r\necho codex-cli 0.0.0-test\r\n").unwrap();
+    fs::write(&claude_exe, "@echo off\r\necho Claude Code 0.0.0-test\r\n").unwrap();
+    cfg.agents.codex.executable = Some(codex_exe);
+    cfg.agents.claude.executable = Some(claude_exe);
     cfg.agents.codex.home = Some(ch);
     cfg.agents.claude.home = Some(cl);
     tweak(&mut cfg);
