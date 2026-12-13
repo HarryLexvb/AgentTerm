@@ -1,0 +1,31 @@
+# cargo-deny policy for AgentTerm. Scope and rationale: docs/DEPENDENCIES.md.
+# The licenses below are exactly those the shipped Windows build needs (nothing allowed "just in case").
+# AgentTerm itself is MIT licensed; the same allow-list applies to the workspace crate.
+
+[graph]
+# Windows 11 is the only supported platform; Linux/macOS-only crates in Cargo.lock are outside this policy and
+# must be reviewed (ISC, WTFPL, MPL, LGPL-option crates appear there) before those platforms are enabled.
+targets = ["x86_64-pc-windows-msvc"]
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "Zlib",              # foldhash
+  "CC0-1.0",           # notify (public-domain dedication; grants no patent license)
+  "Unicode-3.0",       # unicode-ident data tables
+]
+confidence-threshold = 0.93
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

@@ -1,0 +1,56 @@
+# Build products (including nested development tools)
+target/
+dist/
+.ci-tools/
+.dev-tools/
+*.zip
+*.pdb
+*.exe
+
+# Local databases, session data and exports
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.log
+/artifacts/
+
+# Machine-local configuration and instructions
+.claude/
+.codex/
+CLAUDE.md
+[Cc][Ll][Aa][Uu][Dd][Ee].[Mm][Dd]
+AGENTS.md
+GEMINI.md
+.mcp.json
+.claude.json
+.aider*
+.cursor/
+.windsurf/
+.github/copilot-instructions.md
+
+# Local acceptance evidence, planning notes and obsolete license drafts
+/docs/MASTER_PLAN.md
+/docs/ACCEPTANCE.md
+/docs/UAT_FINAL_REPORT.md
+/docs/BULK_DELETE_E2E.md
+/docs/LICENSE_POLICY_PROPOSAL.md
+/docs/license-draft/
+
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+config.local.toml
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible problem with AgentTerm.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach real histories, credentials, tokens, private paths, or unredacted logs. Use synthetic examples.
+  - type: input
+    id: version
+    attributes:
+      label: AgentTerm version
+      description: Output of agentterm --version.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Windows version, Windows Terminal version, and relevant integration version.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: A minimal sequence using disposable or synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Relevant error messages or cropped screenshots. Remove private information before attaching anything.

@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows / stable Rust
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Run Clippy
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+      - name: Run tests
+        run: cargo test --locked --all-features
+      - name: Build release
+        run: cargo build --locked --release
+      - name: Run isolated ConPTY checks
+        run: cargo run --locked --release --manifest-path tools/ptyprobe/Cargo.toml -- "${{ github.workspace }}/target/release/agentterm.exe"
+
+  dependencies:
+    name: Dependency policy
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+      - name: Install audit tools
+        shell: pwsh
+        run: |
+          cargo install cargo-audit --locked --version 0.23.0 --root .ci-tools
+          cargo install cargo-deny --locked --version 0.22.3 --root .ci-tools
+      - name: Audit locked dependencies
+        shell: pwsh
+        run: |
+          & ./.ci-tools/bin/cargo-audit.exe audit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & ./.ci-tools/bin/cargo-deny.exe check
+          exit $LASTEXITCODE

@@ -1,0 +1,33 @@
+//! AgentTerm: a local-first session manager for AI coding agents.
+pub mod agents;
+pub mod cleanup;
+pub mod config;
+pub mod deletion;
+pub mod dirbrowser;
+pub mod discovery;
+pub mod doctor;
+pub mod domain;
+pub mod error;
+pub mod export;
+pub mod indexer;
+pub mod launch;
+pub mod launcher;
+pub mod localtime;
+pub mod manifest;
+pub mod platform;
+pub mod procscan;
+pub mod profiles;
+pub mod projects;
+pub mod quarantine;
+pub mod quick;
+pub mod registry;
+pub mod sanitize;
+pub mod search;
+pub mod settings;
+pub mod sha256;
+pub mod storage;
+pub mod sync;
+pub mod tui;
+pub mod workspaces;
+
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
