@@ -50,8 +50,14 @@ service is required. External tools keep their own histories, authentication, an
 
 ## Get started
 
-Requirements: Windows 11, Windows Terminal, a current stable Rust MSVC toolchain, and the Visual Studio C++ build
-tools with the Windows SDK. Install the external command-line tools you intend to use separately.
+**Download for Windows x64:** open [v0.9.0-rc.3 Releases](https://github.com/HarryLexvb/AgentTerm/releases/tag/v0.9.0-rc.3),
+download `AgentTerm-0.9.0-rc.3-windows-x86_64.zip` and `SHA256SUMS.txt`, verify the checksum, extract the ZIP and open
+`Start-AgentTerm.cmd`. No Rust or compiler installation is needed. Requires Windows 11 and Windows Terminal.
+See [Installation](docs/INSTALLATION.md) for verification, command-line download and optional per-user installation.
+
+Install the external command-line tools you intend to use separately. The package is an unsigned release candidate.
+
+**Build from source:** requires a current stable Rust MSVC toolchain and the Visual Studio C++ build tools with Windows SDK.
 
 From the project directory:
 

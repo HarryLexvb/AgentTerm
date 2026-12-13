@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS  Per-user installation of AgentTerm (no administrator rights needed).
 .PARAMETER InstallDir      Target directory. Default: %LOCALAPPDATA%\Programs\AgentTerm
-.PARAMETER Source          Path of agentterm.exe to install. Default: ..\target\release\agentterm.exe
+.PARAMETER Source          Path of agentterm.exe to install. Defaults to the packaged executable, then ..\target\release\agentterm.exe for source builds.
 .PARAMETER AddToPath       Add InstallDir to the *user* PATH.
 .PARAMETER DesktopShortcut Create a per-user shortcut that opens AgentTerm in a named Windows Terminal window ('agentterm') so launched agents open as tabs in exactly that window (plain console if wt.exe is missing).
 .PARAMETER ShortcutDir     Where the shortcut is created. Default: the current user's Desktop.
@@ -11,13 +11,19 @@ Nothing is modified outside InstallDir unless -AddToPath / -DesktopShortcut is g
 [CmdletBinding()]
 param(
     [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'Programs\AgentTerm'),
-    [string]$Source = (Join-Path $PSScriptRoot '..\target\release\agentterm.exe'),
+    [string]$Source = '',
     [switch]$AddToPath,
     [switch]$DesktopShortcut,
     [string]$ShortcutDir = [Environment]::GetFolderPath('Desktop'),
     [switch]$Force
 )
 $ErrorActionPreference = 'Stop'
+if (-not $Source) {
+    $Source = Join-Path $PSScriptRoot '..\agentterm.exe'
+    if (-not (Test-Path -LiteralPath $Source -PathType Leaf)) {
+        $Source = Join-Path $PSScriptRoot '..\target\release\agentterm.exe'
+    }
+}
 if (-not (Test-Path -LiteralPath $Source -PathType Leaf)) { throw "agentterm.exe not found at '$Source'. Run 'cargo build --release' first." }
 $Source = (Resolve-Path -LiteralPath $Source).Path
 $target = Join-Path $InstallDir 'agentterm.exe'
