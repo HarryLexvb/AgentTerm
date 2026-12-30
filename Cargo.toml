@@ -1,0 +1,31 @@
+[package]
+name = "agentterm"
+version = "0.9.0-rc.3"
+publish = false
+edition = "2024"
+authors = ["Harold Alejandro Villanueva Borda"]
+description = "A lightweight, local-first terminal workspace and session manager for Windows Terminal"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/HarryLexvb/AgentTerm"
+keywords = ["terminal", "tui", "session", "workspace", "windows"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+notify = { version = "8", default-features = false, features = ["macos_fsevent"] }
+ratatui = "0.30.2"
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+ruzstd = { version = "0.9.1", default-features = false, features = ["std"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+toml = "1.2.3"
+unicode-width = "0.2.3"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
