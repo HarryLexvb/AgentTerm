@@ -25,7 +25,7 @@ service is required. External tools keep their own histories, authentication, an
 <!-- screenshot: overview -->
 
 <!-- asset:start -->
-![AgentTerm - overview](https://github.com/user-attachments/assets/62f73ac3-81c3-4bf1-88e3-7f6a8fa800ae)
+![AgentTerm - overview](https://github.com/user-attachments/assets/f5e1c810-52ff-4099-9554-3615ffc10ba5)
 <!-- asset:end -->
 
 > **Release status:** `0.9.0-rc.3` is a release candidate. Windows 11 and Windows Terminal are the verified desktop

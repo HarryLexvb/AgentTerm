@@ -15,7 +15,7 @@ appears after staging sessions and exposes layout, review, clear and launch acti
 <!-- screenshot: overview -->
 
 <!-- asset:start -->
-![AgentTerm - overview](https://github.com/user-attachments/assets/62f73ac3-81c3-4bf1-88e3-7f6a8fa800ae)
+![AgentTerm - overview](https://github.com/user-attachments/assets/f5e1c810-52ff-4099-9554-3615ffc10ba5)
 <!-- asset:end -->
 
 ## AgentTerm Dark
@@ -25,7 +25,7 @@ The default high-contrast dark palette with distinct session and action accents.
 <!-- screenshot: agentterm-dark -->
 
 <!-- asset:start -->
-![AgentTerm - agentterm-dark](https://github.com/user-attachments/assets/a88e01f0-d822-4a24-87e5-9968126d8ce6)
+![AgentTerm - agentterm-dark](https://github.com/user-attachments/assets/a3f8e69c-a58d-41b5-9e63-1eac03cccf15)
 <!-- asset:end -->
 
 ## Midnight
@@ -35,7 +35,7 @@ Deep blue backgrounds and restrained accents for a quieter dark interface.
 <!-- screenshot: midnight -->
 
 <!-- asset:start -->
-![AgentTerm - midnight](https://github.com/user-attachments/assets/1f7b2158-0329-4127-bc6d-77c5bb2e0169)
+![AgentTerm - midnight](https://github.com/user-attachments/assets/f5e1c810-52ff-4099-9554-3615ffc10ba5)
 <!-- asset:end -->
 
 ## Dracula
@@ -45,7 +45,7 @@ Dark violet surfaces and bright accents inspired by the familiar Dracula color f
 <!-- screenshot: dracula -->
 
 <!-- asset:start -->
-![AgentTerm - dracula](https://github.com/user-attachments/assets/eaa6f786-1dfe-4f34-90e0-0c66e447c228)
+![AgentTerm - dracula](https://github.com/user-attachments/assets/cdc99b51-4a6a-43bc-a796-b0fd29a9e649)
 <!-- asset:end -->
 
 ## Nord
@@ -55,7 +55,7 @@ Muted cool colors with a lower-intensity appearance.
 <!-- screenshot: nord -->
 
 <!-- asset:start -->
-![AgentTerm - nord](https://github.com/user-attachments/assets/4a3e0fe2-10ac-4a66-ac6b-895093ee13b5)
+![AgentTerm - nord](https://github.com/user-attachments/assets/62cd9bd6-2759-4a68-8f62-5b8ed354ac4c)
 <!-- asset:end -->
 
 ## Light
@@ -65,7 +65,7 @@ Light surfaces and dark text for users who prefer a bright terminal.
 <!-- screenshot: light -->
 
 <!-- asset:start -->
-![AgentTerm - light](https://github.com/user-attachments/assets/0d4f9c9c-3ce6-453e-97e0-dc1b8d32eb78)
+![AgentTerm - light](https://github.com/user-attachments/assets/5badd8a6-d32e-4cac-8520-5f64f12d3150)
 <!-- asset:end -->
 
 ## Theme controls
@@ -76,7 +76,7 @@ selects a palette for one run; `--no-color` provides monochrome output. Automati
 <!-- screenshot: theme-picker -->
 
 <!-- asset:start -->
-![AgentTerm - theme-picker](https://github.com/user-attachments/assets/dce5d628-5dd3-40c4-ba6e-1a8aae0055b9)
+![AgentTerm - theme-picker](https://github.com/user-attachments/assets/f23c13fd-cc76-4206-964a-ba469da3b2c6)
 <!-- asset:end -->
 
 Screenshots are hosted as GitHub attachments and referenced through permanent attachment URLs. Image binaries are
